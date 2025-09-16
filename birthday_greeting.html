@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Birthday Card</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins&family=Pacifico&display=swap" rel="stylesheet" />
+<style>
+* { padding:0; margin:0; box-sizing:border-box; font-family:"Poppins", sans-serif; }
+body { overflow:hidden; }
+
+/* Animated lively gradient background */
+body::before {
+  content:"";
+  position:fixed; top:0; left:0; width:100%; height:100%;
+  background: linear-gradient(45deg, #ffb3ba, #ffdfba, #ffffba, #baffc9, #bae1ff);
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+  z-index:-1;
+}
+@keyframes gradientBG {
+  0% { background-position:0% 50%; }
+  50% { background-position:100% 50%; }
+  100% { background-position:0% 50%; }
+}
+
+/* Flip Card */
+.card {
+  width:640px; height:450px;
+  position:absolute; margin:auto; left:0; right:0; top:0; bottom:0;
+  perspective:1200px; cursor:pointer;
+}
+.card.flipped .outside { transform: rotateY(-130deg); }
+
+/* Card sides */
+.outside, .inside { height:100%; width:50%; position:absolute; left:50.1%; }
+.inside {
+  background: linear-gradient(to right,#f5f5dc,#ffffff 30%);
+  line-height:3; padding:0 20px; text-align:center;
+  display:flex; flex-direction:column; justify-content:center; align-items:center;
+  left:50%; overflow:visible;
+  font-family:'Pacifico', cursive; font-size:24px;
+}
+
+.inside p {
+  font-family: 'Pacifico', cursive;   /* <-- now cursive */
+  font-size: 26px;
+  color: #333;
+}
+
+.outside {
+  transform-style: preserve-3d; z-index:1;
+  transform-origin:left;
+  transition: transform 1.2s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+  box-shadow: 0 15px 25px rgba(0,0,0,0.3);
+  border-radius: 15px;
+}
+.front, .back {
+  height:100%; width:100%; position:absolute;
+  backface-visibility:hidden; -webkit-backface-visibility:hidden;
+  border-radius: 15px;
+}
+.front { 
+  background: linear-gradient(145deg, #f5f5dc, #e8e5cf);
+  display:flex; justify-content:center; align-items:center;
+  font-family:'Pacifico', cursive;
+  font-size:32px; text-align:center; color:#000046;
+  box-shadow: inset 0 2px 5px rgba(0,0,0,0.1);
+}
+.back {
+  transform:rotateY(180deg);
+  background-image: url("your-image.jpg"); /* <-- put your image here */
+  background-size: cover;
+  background-position: center;
+  box-shadow: inset 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* Cake */
+.inside .cake { position: relative; top: 20px; left: 0; margin:0 auto; transform: scale(1); transition: transform 0.5s ease; }
+.card.flipped .cake { animation: cakeBounce 0.8s ease; }
+@keyframes cakeBounce { 0% { transform: translateY(0); } 30% { transform: translateY(-15px); } 60% { transform: translateY(0); } 100% { transform: translateY(-8px); } }
+
+/* Original Cake Code */
+.cake { width:250px; height:200px; position:relative; }
+.plate { width:270px; height:110px; position:absolute; bottom:-10px; left:-10px; background-color:#ccc; border-radius:50%; box-shadow:0 2px 0 #aaa,0 4px 0 #aaa,0 5px 40px rgba(0,0,0,0.5);}
+.cake > * { position:absolute; }
+.layer { position:absolute; display:block; width:250px; height:100px; border-radius:50%; background-color:#553c13; box-shadow:0 2px 0px #5c4215,0 4px 0 #462f0f,0 6px 0 #462f0f,0 8px 0 #462f0f,0 10px 0 #462f0f,0 12px 0 #462f0f,0 14px 0 #462f0f,0 16px 0 #462f0f,0 18px 0 #462f0f,0 20px 0 #462f0f,0 22px 0 #462f0f,0 24px 0 #462f0f,0 26px 0 #462f0f,0 28px 0 #462f0f,0 30px 0 #462f0f;}
+.layer-top { top:0px; }
+.layer-middle { top:33px; }
+.layer-bottom { top:66px; }
+.icing { top:2px; left:5px; background-color:#f0e4d0; width:240px; height:90px; border-radius:50%; }
+.drip { display:block; width:50px; height:60px; border-bottom-left-radius:25px; border-bottom-right-radius:25px; background-color:#f0e4d0; }
+.drip1 { top:53px; left:5px; transform: skewY(15deg); height:48px; width:40px; }
+.drip2 { top:69px; left:181px; transform: skewY(-15deg); }
+.drip3 { top:54px; left:90px; width:80px; border-bottom-left-radius:40px; border-bottom-right-radius:40px; }
+.candle { background-color:#7B020B; width:16px; height:50px; border-radius:8px / 4px; top:-10px; left:50%; margin-left:-8px; z-index:10; }
+.flame { position:absolute; background-color:orange; width:15px; height:35px; border-radius:10px 10px 10px 10px / 25px 25px 10px 10px; top:-34px; left:50%; margin-left:-7.5px; z-index:10; box-shadow:0 0 10px rgba(orange,0.5),0 0 20px rgba(orange,0.5),0 0 60px rgba(orange,0.5),0 0 80px rgba(orange,0.5); transform-origin:50% 90%; animation:flicker 1s ease-in-out alternate infinite; }
+@keyframes flicker { 0% { transform: skewX(5deg); box-shadow:0 0 10px rgba(orange,0.2),0 0 20px rgba(orange,0.2),0 0 60px rgba(orange,0.2),0 0 80px rgba(orange,0.2)} 25% { transform: skewX(-5deg); box-shadow:0 0 10px rgba(orange,0.5),0 0 20px rgba(orange,0.5),0 0 60px rgba(orange,0.5),0 0 80px rgba(orange,0.5)} 50% { transform: skewX(10deg); box-shadow:0 0 10px rgba(orange,0.3),0 0 20px rgba(orange,0.3),0 0 60px rgba(orange,0.3),0 0 80px rgba(orange,0.3)} 75% { transform: skewX(-10deg); box-shadow:0 0 10px rgba(orange,0.4),0 0 20px rgba(orange,0.4),0 0 60px rgba(orange,0.4),0 0 80px rgba(orange,0.4)} 100% { transform: skewX(5deg); box-shadow:0 0 10px rgba(orange,0.5),0 0 20px rgba(orange,0.5),0 0 60px rgba(orange,0.5),0 0 80px rgba(orange,0.5)} }
+
+/* Balloons */
+.balloon { width:40px; height:55px; border-radius:50%/60%; position:absolute; bottom:-60px; opacity:0; }
+.balloon:before { content:""; position:absolute; width:2px; height:40px; background:#fff; top:55px; left:50%; margin-left:-1px; }
+.float { opacity:1; animation: floatUp linear infinite; }
+@keyframes floatUp { 0% { transform: translateY(0) translateX(0); } 100% { transform: translateY(-120vh) translateX(var(--drift)); } }
+
+/* Confetti */
+.confetti { position:absolute; width:6px; height:10px; top:-10px; opacity:0; animation: fall linear infinite; }
+@keyframes fall { 0% { transform: translateY(-10px) rotate(0deg); } 100% { transform: translateY(110vh) rotate(360deg); } }
+
+/* Chibi characters */
+.chibi { width:250px; height:200px; position:fixed; bottom:50px; opacity:0; z-index:10; }
+.chibi.wave { animation: wave 1s infinite alternate, chibiMove 4s linear infinite; }
+@keyframes wave { 0% { transform: rotate(0deg); } 100% { transform: rotate(10deg); } }
+@keyframes chibiMove {
+  0% { transform: translateX(var(--startX)); opacity:1; }
+  50% { transform: translateX(var(--midX)); opacity:1; }
+  100% { transform: translateX(var(--endX)); opacity:0; }
+}
+</style>
+</head>
+<body>
+
+<div class="card" id="card">
+  <div class="outside">
+    <div class="front">Happy Birthday</div>
+    <div class="back"></div>
+  </div>
+  <div class="inside">
+    <p>Wishing you a very happy birthday filled with love and laughter</p>
+
+    <!-- Cake -->
+    <div class="cake">
+      <div class="plate"></div>
+      <div class="layer layer-bottom"></div>
+      <div class="layer layer-middle"></div>
+      <div class="layer layer-top"></div>
+      <div class="icing"></div>
+      <div class="drip drip1"></div>
+      <div class="drip drip2"></div>
+      <div class="drip drip3"></div>
+      <div class="candle">
+        <div class="flame"></div>
+      </div>
+    </div>
+
+    <!-- Balloons -->
+    <div class="balloon" style="left:30px; background:red;"></div>
+    <div class="balloon" style="left:80px; background:blue;"></div>
+    <div class="balloon" style="left:130px; background:green;"></div>
+    <div class="balloon" style="left:180px; background:yellow;"></div>
+  </div>
+</div>
+
+<script>
+const card = document.getElementById('card');
+let flipped = false;
+
+card.addEventListener('click', () => {
+  if(flipped) return;
+  flipped = true;
+  card.classList.add('flipped');
+
+  // Bounce cake
+  const cake = card.querySelector('.cake');
+  cake.style.animation = 'cakeBounce 0.8s ease';
+
+  // Balloons appear and float
+  document.querySelectorAll('.balloon').forEach(b => {
+    b.style.opacity = 1;
+    b.style.setProperty('--drift', (Math.random()*100 - 50)+'px');
+    b.style.animationDuration = (5 + Math.random()*3)+'s';
+    b.classList.add('float');
+  });
+
+  // Continuous confetti
+  function createConfetti() {
+    const c = document.createElement('div');
+    c.className = 'confetti';
+    c.style.left = Math.random()*100 + 'vw';
+    c.style.backgroundColor = `hsl(${Math.random()*360},100%,50%)`;
+    c.style.opacity = 1;
+    c.style.animationDuration = (3 + Math.random()*3)+'s';
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),6000);
+  }
+  setInterval(createConfetti, 200);
+
+  // Endless Chibi characters from left or right
+  const chibiImages = ["chibi1.png","chibi2.png","chibi3.png"]; // replace with your images
+  function spawnChibi() {
+    const chibi = document.createElement('img');
+    chibi.src = chibiImages[Math.floor(Math.random()*chibiImages.length)];
+    chibi.className = 'chibi wave';
+    chibi.style.bottom = (50 + Math.random()*150) + 'px';
+
+    const fromLeft = Math.random() > 0.5;
+    if(fromLeft) {
+      chibi.style.setProperty('--startX','-260px');
+      chibi.style.setProperty('--midX','50px');
+      chibi.style.setProperty('--endX','-260px');
+    } else {
+      chibi.style.setProperty('--startX','100vw');
+      chibi.style.setProperty('--midX','calc(100vw - 300px)');
+      chibi.style.setProperty('--endX','100vw');
+    }
+
+    document.body.appendChild(chibi);
+    setTimeout(()=>chibi.remove(), 8000);
+  }
+  setInterval(spawnChibi, 1200);
+});
+</script>
+
+</body>
+</html>
